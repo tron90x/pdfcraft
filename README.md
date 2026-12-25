@@ -1,12 +1,9 @@
-<p align="center">
-  <a href="https://getartcraft.com/">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="docs/brand/artcraft-logo-white.svg">
-      <img alt="ArtCraft" src="docs/brand/artcraft-logo.svg" width="200">
-    </picture>
-  </a>
-</p>
-
+> [!IMPORTANT]
+> **Fork Notice:** This repository is an independent personal fork based on [PdfCraft](https://github.com/storytold/pdfcraft) by the ArtCraft team. It is **not** affiliated with, endorsed by, or maintained by ArtCraft. In accordance with the original MIT / Apache-2.0 licenses and ArtCraft's trademark guidelines, all ArtCraft brand marks (`docs/brand/`) have been removed while all original copyright notices (`LICENSE-MIT`, `LICENSE-APACHE`, `NOTICE`) are preserved.
+>
+> ### Modifications in this fork
+> - **Full Kabyle (`Taqbaylit` / `kab`) localization**: 6,021 UI strings translated (`locales/kab/common.tsv` and `locales/kab/pdfcraft.tsv`), Kabyle calendar months/days (`crates/engine/src/dates.rs`), and native `kab` locale auto-detection, referencing *Amawal n Tsenselkimt* (Samia Saad Bouzefrane, 4th ed., 2026) and Kabyle open-source terminology.
+> - **Personal Tools (GUI + CLI)**: Smart Dark Mode for reading, Anti-Identity-Theft Watermark (`protect-id`), Target-Size Compression (`compress`), Watch Folder automation (`watch`), Multi-PDF Folder Search (`search`), Obsidian Markdown Annotation Exporter (`export-notes`), and disabled upstream auto-update checks.
 
 <p align="center">
   <img src="assets/app-icon/hicolor/256x256/apps/ai.storyteller.pdfcraft.png" width="128" height="128" alt="PdfCraft icon: an engraved lion on a red tile">
@@ -80,7 +77,7 @@ PdfCraft is part of [ArtCraft](https://getartcraft.com). Come say hello, get hel
 - **Web page:** [getartcraft.com/apps/pdfcraft](https://getartcraft.com/apps/pdfcraft)
 - **Source:** [github.com/storytold/pdfcraft](https://github.com/storytold/pdfcraft)
 
-The ArtCraft name and logos in `docs/brand/` are trademarks of the ArtCraft Team and are not open source. They may be used only unmodified, and only as part of PdfCraft (see `docs/brand/LICENSE-brand.txt`). Forks and modified versions must remove them.
+The ArtCraft name and logos are trademarks of the ArtCraft Team and are not open source; they have been removed from this fork in accordance with the original trademark terms.
 
 ## Highlights
 
@@ -633,14 +630,11 @@ with its author, source and license in [ATTRIBUTION.md](ATTRIBUTION.md). Release
 the Japanese fonts of [craft-fonts](https://github.com/storytold/craft-fonts/blob/main/ATTRIBUTION.md)
 (SIL Open Font License 1.1).
 
-The ArtCraft name, wordmark and logos in [`docs/brand/`](docs/brand/) are trademarks of the
-ArtCraft Team and are not covered by this license. They may be used only unmodified, and only as
-part of this repository and PdfCraft, under [`docs/brand/LICENSE-brand.txt`](docs/brand/LICENSE-brand.txt).
-Forks and modified versions must remove them.
+The ArtCraft name, wordmark and logos are trademarks of the ArtCraft Team and are not covered by
+the MIT / Apache-2.0 license. They have been removed from this fork.
 
 <p align="center">
-  <a href="https://getartcraft.com/"><img alt="ArtCraft" src="docs/brand/artcraft-mark.svg" width="28"></a><br>
-  <sub>Made by the <a href="https://getartcraft.com/">ArtCraft</a> team and community.</sub>
+  <sub>Fork based on <a href="https://github.com/storytold/pdfcraft">PdfCraft</a> by the ArtCraft team and community.</sub>
 </p>
 
 The Tools panel sits on the left, or on the right with Preferences ▸ Tools panel side. The rail stays at the right edge and opens one side panel beside it. Drag a panel's inner edge to resize it; widths are remembered. F4 shows or hides the side panel and Shift+F4 the Tools panel (also in the View menu); View ▸ Reset side panels restores the default arrangement.

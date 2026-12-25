@@ -16,6 +16,7 @@ mod zip;
 pub use pptx::pptx;
 pub use zip::Zip;
 
+mod annotations_md;
 mod as_docx;
 mod as_html;
 mod as_markdown;
@@ -25,6 +26,7 @@ mod clip;
 mod flow;
 mod layout;
 
+pub use annotations_md::{AnnotationExportOptions, PageAnnotationContext, annotations_to_markdown, extract_annotation_text};
 #[cfg(test)]
 use as_docx::MAX_MEDIA;
 pub(crate) use as_docx::hex;

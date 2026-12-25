@@ -19,6 +19,8 @@ pdfcraft-engine = { workspace = true }
 pdfcraft-audit = { workspace = true }
 pdfcraft-cos = { workspace = true }
 pdfcraft-preflight = { workspace = true }
+pdfcraft-export = { workspace = true }
+pdfcraft-search = { workspace = true }
 pdfcraft-automation = { workspace = true }
 pdfcraft-platform = { workspace = true }
 base64 = "0.23"

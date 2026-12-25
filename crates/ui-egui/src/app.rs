@@ -342,6 +342,8 @@ impl PdfCraftApp {
             suite: craft::theme_store::SuiteClient::memory(),
             reading_colors: Default::default(),
             custom_reading_colors: None,
+            smart_dark_mode: false,
+            folder_search_results: None,
             show_page_edge_shadows: true,
             show_rulers: false,
             scroll_speed: scroll_speed::ScrollSpeed::default(),
@@ -391,7 +393,7 @@ impl PdfCraftApp {
             last_session: Default::default(),
             session_keeper: Default::default(),
             reload_changed_files: true,
-            update_check_at_start: true,
+            update_check_at_start: false,
             last_update_prompt_day: None,
             at_exit: None,
             #[cfg(target_os = "windows")]

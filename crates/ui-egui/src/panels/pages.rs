@@ -35,7 +35,7 @@ pub(super) fn body(app: &mut PdfCraftApp, ui: &mut egui::Ui) -> PanelResult {
         Text::new(crate::i18n::fmt(tl!("{n} pages selected"), &[("n", &count)])).show(ui);
     }
 
-    let source = crate::canvas::pictures::DocPages::new(&app.session, id).rotated(view.view.rotation);
+    let source = crate::canvas::pictures::DocPages::new(&app.session, id).rotated(view.view.rotation).smart_dark_mode(app.smart_dark_mode);
     let before = view.thumbnail_zoom();
     let mut zoom = f64::from(before);
     let current = view.current();

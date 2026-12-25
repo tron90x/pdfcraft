@@ -63,7 +63,7 @@ const CKB_DAYS: [&str; 7] = ["یەکشەممە", "دووشەممە", "سێشەم
 
 /// The languages month and weekday names can be written in (Preferences ▸ Date format ▸ Language):
 /// the interface languages, in the same order and with the same names.
-pub static DATE_LANGUAGES: [DateLanguage; 36] = [
+pub static DATE_LANGUAGES: [DateLanguage; 37] = [
     DateLanguage {
         code: "en",
         name: "English",
@@ -583,6 +583,15 @@ pub static DATE_LANGUAGES: [DateLanguage; 36] = [
         months_short: ["jan.", "feb.", "mar.", "apr.", "mai", "jun.", "jul.", "aug.", "sep.", "okt.", "nov.", "des."],
         days: ["søndag", "mandag", "tirsdag", "onsdag", "torsdag", "fredag", "lørdag"],
         days_short: ["søn.", "man.", "tir.", "ons.", "tor.", "fre.", "lør."],
+    },
+    DateLanguage {
+        code: "kab",
+        name: "Taqbaylit",
+        months: ["Yennayer", "Fuṛar", "Meɣres", "Yebrir", "Mayyu", "Yunyu", "Yulyu", "Ɣuct", "Ctembeṛ", "Tubeṛ", "Wambeṛ", "Dujembeṛ"],
+        months_with_day: None,
+        months_short: ["Yen", "Fuṛ", "Meɣ", "Yeb", "May", "Yun", "Yul", "Ɣuc", "Cte", "Tub", "Wam", "Duj"],
+        days: ["Acer", "Arim", "Aram", "Ahad", "Amhad", "Sem", "Sed"],
+        days_short: ["Ace", "Ari", "Ara", "Aha", "Amh", "Sem", "Sed"],
     },
 ];
 

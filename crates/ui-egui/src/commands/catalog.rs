@@ -12,7 +12,10 @@ use craft::ui::runtime::commands::{
 };
 use pdfcraft_engine::commands::{self as engine, CommandSpec};
 
-use crate::menus::{self, CUT, DELETE, DOCUMENT, EXTRA, NO_RECENT, PANEL, PANELS, PASTE, QUIT, SELECT_ALL};
+use crate::menus::{
+    self, CUT, DELETE, DOCUMENT, EXTRA, NO_RECENT, PANEL, PANELS, PASTE, PERSONAL_COMPRESS_TARGET, PERSONAL_EXPORT_NOTES_MD, PERSONAL_PROTECT_ID,
+    PERSONAL_SEARCH_FOLDER, PERSONAL_SMART_DARK_MODE, QUIT, SELECT_ALL,
+};
 use crate::{Mode, PdfCraftApp, QuickTool};
 use craft::pages::PageDisplay;
 use craft::theme::ModeChoice;
@@ -41,6 +44,11 @@ pub(crate) const CATALOG_ONLY: &[(&str, &str, &str)] = &[
     (PANEL, "Side panel", "panel-right"),
     (DOCUMENT, "Switch to document", "file"),
     ("tool.group", "Tool group", "wrench"),
+    (PERSONAL_SMART_DARK_MODE, "Smart Dark Mode", "moon"),
+    (PERSONAL_PROTECT_ID, "Anti-Identity-Theft Watermark…", "shield"),
+    (PERSONAL_COMPRESS_TARGET, "Compress to Target Size…", "minimize-2"),
+    (PERSONAL_EXPORT_NOTES_MD, "Export Annotations to Markdown…", "file-text"),
+    (PERSONAL_SEARCH_FOLDER, "Search PDF Folder…", "search"),
 ];
 
 /// Commands whose chords and rows are the framework's clipboard commands.
@@ -65,7 +73,8 @@ fn kind_of(id: &str) -> CommandKind {
         | "view.side_panel"
         | "view.tools_pane"
         | "view.split"
-        | "view.rulers" => CommandKind::Toggle,
+        | "view.rulers"
+        | PERSONAL_SMART_DARK_MODE => CommandKind::Toggle,
         _ => CommandKind::Command,
     }
 }
@@ -229,7 +238,9 @@ fn enabled(app: &PdfCraftApp, ctx: &egui::Context, command: &CommandRef) -> bool
     let edit_objects = app.quick_tool == QuickTool::EditText && !organize;
     let doc = app.active_ids().and_then(|(_, id)| app.session.get(id));
     text || match command.id.as_str() {
-        QUIT => true,
+        QUIT | PERSONAL_SMART_DARK_MODE | PERSONAL_SEARCH_FOLDER => true,
+        PERSONAL_PROTECT_ID => doc.is_some_and(|d| d.allows_modification() && !d.is_signed() && d.read_only_reason.is_none()),
+        PERSONAL_COMPRESS_TARGET | PERSONAL_EXPORT_NOTES_MD => has_doc,
         NO_RECENT => false,
         "file.open_recent" => index.is_none_or(|i| i < app.recent.len()),
         "file.clear_recent" => !app.recent.is_empty(),
@@ -284,6 +295,7 @@ fn checked(app: &PdfCraftApp, command: &CommandRef) -> Option<bool> {
         "view.theme.system" => app.theme_preference == ModeChoice::System,
         "view.theme.light" => app.theme_preference == ModeChoice::Light,
         "view.theme.dark" => app.theme_preference == ModeChoice::Dark,
+        PERSONAL_SMART_DARK_MODE => app.smart_dark_mode,
         id if menus::is_panel_command(id) => menus::panel(command).is_some_and(|p| app.right() == Some(p)),
         _ => return None,
     })

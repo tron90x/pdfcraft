@@ -50,6 +50,7 @@ pub mod open_parameters;
 pub mod optimizer;
 pub mod overlay;
 mod page_filter;
+pub mod personal;
 mod pictures;
 pub mod print_raster;
 pub mod printcheck;

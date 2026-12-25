@@ -6507,9 +6507,11 @@ dependencies = [
  "pdfcraft-automation",
  "pdfcraft-cos",
  "pdfcraft-engine",
+ "pdfcraft-export",
  "pdfcraft-platform",
  "pdfcraft-preflight",
  "pdfcraft-render",
+ "pdfcraft-search",
  "serde_json",
  "winresource",
 ]
@@ -6639,6 +6641,7 @@ dependencies = [
 name = "pdfcraft-export"
 version = "0.23.1"
 dependencies = [
+ "chrono",
  "craft-docx",
  "craft-html",
  "craft-markdown",
@@ -6650,6 +6653,7 @@ dependencies = [
  "craft-zip",
  "flate2",
  "image",
+ "pdfcraft-render",
 ]
 
 [[package]]
@@ -6879,6 +6883,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "pdfcraft-search"
+version = "0.23.1"
+dependencies = [
+ "pdfcraft-render",
+ "serde",
+ "thiserror 2.0.21",
+]
+
+[[package]]
 name = "pdfcraft-sign"
 version = "0.23.1"
 dependencies = [
@@ -6956,11 +6969,13 @@ dependencies = [
  "pdfcraft-content",
  "pdfcraft-cos",
  "pdfcraft-engine",
+ "pdfcraft-export",
  "pdfcraft-fonts",
  "pdfcraft-model",
  "pdfcraft-ocr",
  "pdfcraft-platform",
  "pdfcraft-render",
+ "pdfcraft-search",
  "pdfcraft-testkit",
  "pdfcraft-xfa",
  "plist",

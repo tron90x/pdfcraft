@@ -31,6 +31,11 @@ pub(crate) const NO_RECENT: &str = "file.no_recent";
 pub(crate) const DOCUMENT: &str = "window.document";
 /// A side panel, `{"panel": name}` ([`PANELS`]).
 pub(crate) const PANEL: &str = "view.panel";
+pub(crate) const PERSONAL_SMART_DARK_MODE: &str = "personal.smart_dark_mode";
+pub(crate) const PERSONAL_PROTECT_ID: &str = "personal.protect_id";
+pub(crate) const PERSONAL_COMPRESS_TARGET: &str = "personal.compress_target";
+pub(crate) const PERSONAL_EXPORT_NOTES_MD: &str = "personal.export_notes_md";
+pub(crate) const PERSONAL_SEARCH_FOLDER: &str = "personal.search_folder";
 const ACTUAL_SIZE: &str = "view.zoom.actual_size";
 const PAGE_LEVEL: &str = "view.zoom.page_level";
 const FIT_WIDTH: &str = "view.zoom.fit_width";
@@ -50,6 +55,11 @@ pub(crate) const EXTRA: &[(&str, &str, Option<Shortcut>)] = &[
     (SELECT_ALL, "Select all", Some(crate::commands::SELECT_ALL)),
     (NO_RECENT, "No recent files", None),
     (FIT_HEIGHT, "Fit to height", None),
+    (PERSONAL_SMART_DARK_MODE, "Smart Dark Mode", None),
+    (PERSONAL_PROTECT_ID, "Anti-Identity-Theft Watermark…", None),
+    (PERSONAL_COMPRESS_TARGET, "Compress to Target Size…", None),
+    (PERSONAL_EXPORT_NOTES_MD, "Export Annotations to Markdown…", None),
+    (PERSONAL_SEARCH_FOLDER, "Search PDF Folder…", None),
 ];
 
 /// View ▸ Side panels: the panel, its id in [`PANEL`] commands and its English label.
@@ -76,6 +86,7 @@ const TITLES: &[&str] = &[
     "View",
     "Pages",
     "Sign",
+    "Personal Tools",
     "Window",
     "Help",
     "Open Recent",
@@ -227,6 +238,8 @@ const SIGN: &[&str] = &[
     "sign.panel",
 ];
 const WINDOW: &[&str] = &["view.next_tab", "view.previous_tab"];
+const PERSONAL_TOOLS: &[&str] =
+    &[PERSONAL_SMART_DARK_MODE, SEP, PERSONAL_PROTECT_ID, PERSONAL_COMPRESS_TARGET, SEP, PERSONAL_EXPORT_NOTES_MD, PERSONAL_SEARCH_FOLDER];
 const HELP: &[&str] =
     &["help.shortcuts", SEP, "help.app_page", "help.github", "help.website", "help.discord", SEP, "help.check_updates", SEP, "help.about"];
 
@@ -242,6 +255,7 @@ pub(crate) fn menu_path(id: &str) -> Option<&'static [&'static str]> {
         (EDIT, &["Edit"]),
         (PAGES, &["Edit", "Pages"]),
         (SIGN, &["Sign"]),
+        (PERSONAL_TOOLS, &["Personal Tools"]),
         (WINDOW, &["Window"]),
         (HELP, &["Help"]),
         (ZOOM, &["View", "Zoom"]),
@@ -398,6 +412,7 @@ impl PdfCraftApp {
                 .collect(),
         )];
         sign.extend(list(SIGN, &mut used));
+        let mut personal = list(PERSONAL_TOOLS, &mut used);
         let window = list(WINDOW, &mut used);
         let mut help = list(HELP, &mut used);
         let mut view = vec![
@@ -420,7 +435,7 @@ impl PdfCraftApp {
         view.push(Node::Separator);
         view.push(Node::submenu(tl!("Tools"), self.tools_menu(&used, mac, windows)));
         view.extend(list(&["view.palette"], &mut used));
-        for nodes in [&mut file, &mut edit, &mut view, &mut sign, &mut help] {
+        for nodes in [&mut file, &mut edit, &mut view, &mut sign, &mut personal, &mut help] {
             craft::menu::tidy(nodes);
         }
         let mut bar = MenuBar::new(vec![
@@ -428,6 +443,7 @@ impl PdfCraftApp {
             Menu::new(tl!("Edit"), edit).role(MenuRole::Edit),
             Menu::new(tl!("View"), view).role(MenuRole::View),
             Menu::new(tl!("Sign"), sign),
+            Menu::new(tl!("Personal Tools"), personal),
             Menu::new(tl!("Window"), window).role(MenuRole::Window),
             Menu::new(tl!("Help"), help).role(MenuRole::Help),
         ])

@@ -211,6 +211,21 @@ impl PdfCraftApp {
             crate::menus::QUIT => {
                 self.request_quit(ctx);
             }
+            crate::menus::PERSONAL_SMART_DARK_MODE => {
+                self.toggle_smart_dark_mode();
+            }
+            crate::menus::PERSONAL_PROTECT_ID => {
+                self.open_protect_id_dialog(ctx);
+            }
+            crate::menus::PERSONAL_COMPRESS_TARGET => {
+                self.open_compress_target_dialog(ctx);
+            }
+            crate::menus::PERSONAL_EXPORT_NOTES_MD => {
+                self.export_annotations_markdown();
+            }
+            crate::menus::PERSONAL_SEARCH_FOLDER => {
+                self.open_folder_search_dialog(ctx);
+            }
             // The Combine list takes Select all and Delete while it shows, whatever has the focus
             // there (a text field keeps them).
             "edit.select_all" if self.combine_showing() => {

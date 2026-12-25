@@ -1,0 +1,1361 @@
+# Taqbaylit (kab) interface catalog for every Crafting App.
+# Columns, separated by a TAB:  context <TAB> English source text <TAB> translation
+#   context  usually empty. `@plural`, `@id` and `@msg` mean something to the apps; any other
+#            word is a label that tells apart two meanings of the same English.
+#   escapes  \n  \t  \\  inside a column. `{name}` placeholders must appear in both columns (in any
+#            order), and a trailing "…" in one needs one in the other.
+#   @plural  English `one|other`; Kabyle has 2 CLDR plural forms (`one` for 0–1, `other` for 2+),
+#            `|`-separated.
+#   Lines starting with # and blank lines are ignored. A missing entry shows in English.
+
+	% of all commits	% n yisuqlen akk
+	(Custom)	(Udmawan)
+	(none)	(ula yiwen)
+	1 file	1 ufaylu
+	16 bit	16 n yibiten
+	24 bit	24 n yibiten
+	24 bits/pixel	24 n yibiten/apiksil
+	32 bit	32 n yibiten
+	32 bits/pixel	32 n yibiten/apiksil
+	8 bit	8 n yibiten
+	A font from {installed} is being removed. Try again when that finishes.	Tasefsit seg {installed} tettakkes tura. Ales tarmit mi ara tfak tukksa.
+	A font installed outside the font store already has the name of {family} or of one of its styles, and the font store can't replace it. To install the {source} version, first remove that font with your system's font tools.	Tasefsit yettusbedden beṛṛa n tḥanut n tsefsa tesɛa yakan isem n {family} neɣ n yiwen seg yiɣaniben-is, yerna taḥanut n tsefsa ur tezmir ara ad tt-tsemselsi. I usbeddi n lqem n {source}, kkes qbel tasefsit-nni s yifecka n tsefsa n unagraw-ik.
+	A font installed outside the font store has this name. Remove it with your system's font tools to install this one.	Tasefsit yettusbedden beṛṛa n tḥanut n tsefsa tesɛa isem-a. Kkes-itt s yifecka n tsefsa n unagraw-ik akken ad tesbeddeḍ ta.
+	A newer font list couldn't be used in full, so the list in use stays.	Tabdart n tsefsa tamaynut ur tezmir ara ad tettuseqdec akken ma tella, ihi tabdart yettuseqdacen ad teqqim.
+	A newer font list failed its check, so it wasn't used.	Tabdart n tsefsa tamaynut tecceḍ deg usenqed-is, ihi ur tettuseqdec ara.
+	A newer font list needs an app update.	Tabdart n tsefsa tamaynut teḥwaǧ aleqqem n usnas.
+	About	Ɣef
+	Absolute	Amagdez
+	Absolute Colorimetric	Asinitan amagdez
+	Accented Edges	Iran yettwawekkden
+	Accessibility	Tazmert n unekcum
+	Accurate	Amseddi
+	Actions	Tigawin
+	Activate Panel	Rmed agalis
+	Active	Yermed
+	Actual Size	Tiddi tilawt
+	Adaptive	Amsezgay
+	Add	Rnu
+	Add a comment	Rnu awennit
+	Add Guide	Rnu amnir
+	Add to Dictionary	Rnu ɣer umawal
+	Add to favorites	Rnu ɣer yismenyifen
+	Add to Swatches	Rnu ɣer tneɣruft n yiniten
+	Adjust	Seɣti
+	Adjustments	Iseɣtiyen
+	Advanced	Leqqayen
+	Align	Semsawi
+	Align center	Semsawi ɣer tlemmast
+	Align Left	Semsawi ɣer uzelmaḍ
+	Align left	Semsawi ɣer uzelmaḍ
+	Align Right	Semsawi ɣer uyefus
+	Align right	Semsawi ɣer uyefus
+	Align Text	Semsawi aḍris
+	Align to Selection	Semsawi ɣef ufran
+	Alignment	Asemsawi
+	Alignment:	Asemsawi:
+	All	Akk
+	All Caps	Akk s yisekkilen imeqqranen
+	All Categories	Akk taggayin
+	All files	Akk ifuyal
+	All Layers	Akk tissiyin
+	All pages	Akk isebtaren
+	All Slices	Akk tigezmin
+	Allow Downloads	Sireg isidren
+	Allow font downloads?	Sireg asider n tsefsa?
+	Alpha	Alpha
+	Alt	Alt
+	Always	Yal tikelt
+	Amount	Tasmekta
+	Amount:	Tasmekta:
+	Angle	Tiɣmert
+	Angle:	Tiɣmert:
+	Angular	Aɣemran
+	Animation	Asemwilli
+	Animation effects	Isemduyen n usemwilli
+	Answer the question about downloads first.	Err-d qbel ɣef usteqsi yerzan isidren.
+	Anti-Alias	Aluggen
+	Anti-alias	Aluggen
+	Any	Kra yellan
+	Appearance	Timeẓri
+theme	Appearance	Timeẓri
+	Appearance Settings…	Iɣewwaṛen n tmeẓri…
+	Application	Asnas
+	Apply	Snes
+	Apply Character Style	Snes aɣanib n usekkil
+	Apply Data Set	Snes tagrumma n yisefka
+	Apply to:	Snes ɣef:
+	Apply {family}	Snes {family}
+	Apply {style}	Snes {style}
+	Arc	Taganza
+	Area	Tajumma
+	Arrange	Sudes
+	Arrow	Taneccabt
+	Arrows	Tineccabin
+	Artboard	Aɣawas n umahil
+	Artboards	Iɣawasen n umahil
+	ArtCraft	ArtCraft
+	ArtCraft Website	Asmel web n ArtCraft
+	ArtCraft website	Asmel web n ArtCraft
+	Artistic	Aẓuran
+	Ascending	Yettwalin
+	Aspect Ratio	Afmiḍi n tiddi
+	Assign	Mud
+	Assign Profile…	Mud amaɣnu…
+	Audio	Ameslaw
+	Author	Ameskar
+	Author:	Ameskar:
+	Auto	Awurman
+	Auto ({percent}%)	Awurman ({percent}%)
+	Auto Color	Ini awurman
+	Automate	Asawermen
+	Automatic	Awurman
+	Automatically	S wudem awurman
+	Available	Yella
+	Average	Talemmast
+	Background	Agilal
+	Background Color	Ini n ugilal
+	Background Contents	Agbur n ugilal
+	Backspace	Tuɣalin ɣer deffir
+	Balance	Amnekni
+	Bar	Afeggag
+	Baseline	Izirig n taffa
+	Baseline Shift	Asmutti n yizirig n taffa
+	Basic	Azadur
+	Basic Latin	Alatini azadur
+	Batch	Asesfer s tegrawin
+	Batch…	Asesfer s tegrawin…
+	Bend:	Aknu:
+	Bicubic	Asengasas
+	Binary assets added	Tiɣbula timsinin yettwarnan
+	Binary assets removed	Tiɣbula timsinin yettwakksen
+	Bitmap	Bitmap
+	Black	Aberkan
+	Black & White	Aberkan d umellal
+	Black and white	Aberkan d umellal
+	Black Intensity	Taneẓẓi n uberkan
+	Blacks	Iberkanen
+	Blend Mode	Askar n uxlaḍ
+	Blending Mode	Askar n uxlaḍ
+	Block	Iḥder
+	Blocks	Iḥedran
+	Blue	Anili
+	Blur	Arubbi
+	Blur Angle	Tiɣmert n urubbi
+	Bold	Azuran
+	Border	Iri
+	Border Thickness	Tuzert n yiri
+	Borders	Iran
+	Both	I sin
+	Both sides	Sin n yidisan
+	Bottom	Adda
+	Bottom Left	Adda azelmaḍ
+	Bottom Right	Adda ayefus
+	Bottom:	Adda:
+	Break Link	Gezzem aseɣwen
+	Brick	Taqermutt
+	Brightness	Tafat
+	Bring Forward	Awi ɣer zdat
+	Bring to Front	Sers deg uɣawas amezwaru
+	Brown	Aqehwi
+	Browse	Snirem
+	Browse…	Snirem…
+	Brush Size	Tiddi n ubunṣu
+	Brush Strokes	Ijerriḍen n ubunṣu
+	Brushes	Ibunṣuten
+	Bulge	Abezgeg
+	Bullet	Taneqqiṭ
+	Burlap	Akeṭṭan aḥercaw
+	Calculate	Siḍen
+	Can't open the font list	Ur yezmir ara ad yeldi tabdart n tsefsa
+	Cancel	Sefsex
+	Cancel the download	Sefsex asider
+	Cancel the download of {family}	Sefsex asider n {family}
+	Cancel the download of {style}	Sefsex asider n {style}
+	Canvas	Taɣemmart
+	Caption	Azwel n tugna
+	Cascade	Agniḍ
+	Case Sensitive	Qader tajrut n yisekkilen
+	Category	Taggayt
+	Category:	Taggayt:
+	Cell Size	Tiddi n texxamt
+	Center	Talemmast
+	Center X	Talemmast X
+	Center Y	Talemmast Y
+	Centered	Yettulemmes
+	Centimeters	Isantimitren
+	Chamfer	Agzam aɣemran
+	Change	Snifel
+	Change All	Snifel akk
+	Change Case	Snifel tajrut n yisekkilen
+	Change Panel Layout	Snifel taneɣruft n yigalisen
+	Channel	Abadu
+	Channel Mixer	Amselxaḍ n yibuda
+	Channels	Ibuda
+	Character	Asekkil
+	Character Styles	Iɣaniben n usekkil
+	Characters	Isekkilen
+	Check for Updates	Nadi ileqman
+	Check for updates	Nadi ileqman
+	Check Spelling…	Senqed taɣdira…
+	Checkerboard	Tafelwit n yimkuẓen
+	Choose…	Fren…
+	Circle	Tawinest
+	City	Tamdint
+	Clarity	Tafawet
+	Classic	Aklasiki
+	Clear	Sfeḍ
+	Clear All	Sfeḍ akk
+	Clear Guides	Sfeḍ imniren
+	Clear History	Sfeḍ amazray
+	Clear Recent Files	Sfeḍ ifuyal n melmi kan
+	Clipboard	Afus n usenɣel
+	Clipping Mask	Tagelmust n ugzam
+	Clone	Sleg
+	Close	Mdel
+	Close (Esc)	Mdel (Rwel)
+	Close All	Mdel akk
+	Close Panel	Mdel agalis
+	Cmd	Cmd
+	CMYK Color	Ini CMYK
+	CMYK:	CMYK:
+	Coarse Dots	Tineqqiḍin tizuranin
+	Collapse	Fneẓ
+	Collate	Sudes inɣalen
+	Color	Ini
+	Color Balance	Amnekni n yiniten
+	Color Burn	Asarɣu n yini
+	Color Dodge	Asfaw n yini
+	Color Management	Asefrek n yiniten
+	Color Mode	Askar n yiniten
+	Color Picker	Amefran n yiniten
+	Color Settings	Iɣewwaṛen n yini
+	Color Settings…	Iɣewwaṛen n yini…
+	Color Space	Tallunt n yiniten
+	Color Swatches	Taneɣruft n yiniten
+	Color Table	Tafelwit n yiniten
+	Color:	Ini:
+	Colorize	Sini
+	Colors	Initen
+	Colors:	Initen:
+	Color…	Ini…
+	Colour	Ini
+	Column width	Tehri n tgejdit
+	Columns	Tigejda
+	Columns:	Tigejda:
+	Combine	Sdukkel
+	Command	Taladna
+	Commands:	Tiladniwin:
+	Comment	Awennit
+	Comments	Iwenniten
+	Commits	Isuqlen
+	Community	Tamɣiwent
+	Company	Takebbanit
+	Compare	Semzazal
+	Comparison	Asemzazal
+	Compatibility	Amtawi
+	Composite	Uddis
+	Compression	Asekmes
+	Cone	Akaswar
+	Contains	Yegber
+	Continue	Kemmel
+	Contrast	Amyeẓli
+	Contributors	Imttekkiyen
+	Convert	Selket
+	Convert to Shape	Selket ɣer talɣa
+	Convert to sRGB	Selket ɣer sRGB
+	Copies	Inɣalen
+	Copies:	Inɣalen:
+	Copy	Nɣel
+	Copyright	Izerfan n umeskar
+	Copyrighted	Yemmesten s yizerfan n umeskar
+	Corner	Tiɣmert
+	Corners	Tiɣemmar
+	Correction	Aseɣti
+	Couldn't check for a newer font list. Showing the built-in list.	Ur yezmir ara ad inadi tabdart n tsefsa tamaynut. Tabdart tusliɣt i d-yettwaskanen.
+	Couldn't check for a newer font list. Showing the list from {date}.	Ur yezmir ara ad inadi tabdart n tsefsa tamaynut. Tabdart n {date} i d-yettwaskanen.
+	Couldn't open {name}: {e}	Ur yezmir ara ad yeldi {name}: {e}
+@msg	Couldn't open {name}: {e}	Ur yezmir ara ad yeldi {name}: {e}
+	Couldn't remove copies from your system's fonts folder: {error}	Ur yezmir ara ad yekkes inɣalen seg ukaram n tsefsa n unagraw-ik: {error}
+	Couldn't save where this family should be available: {error}	Ur yezmir ara ad yessekles anda tawacult-a yessefk ad tili: {error}
+	Country	Tamurt
+	Crack Brightness	Tafat n yiceqqiqen
+	Crack Depth	Talqayt n yiceqqiqen
+	Crack Spacing	Tallunt n yiceqqiqen
+	Craft apps stop using this font. Documents that use it show another font in its place.	Isnasen Craft ad ḥebsen aseqdec n tsefsit-a. Isemliyen i tt-yesseqdacen ad d-skenen tasefsit-nniḍen deg umkan-is.
+	Create	Snulfu-d
+	Create Clipping Mask	Snulfu-d tagelmust n ugzam
+	Crop	Gzem iran
+	Cross	Amidag
+	Crosshatch	Ijerriden imyengamen
+	Crystallize	Sseɣres
+	Crystallize…	Sseɣres…
+	Ctrl	Ctrl
+	Current	Amiran
+	Current page	Asebter amiran
+	Current Time	Akud amiran
+	Curvature	Aknu
+	Curve	Tazelga
+	Curves	Tizelgiwin
+	Curves…	Tizelgiwin…
+	Custom	Udmawan
+	Customize…	Sagen…
+	Cut	Gzem
+	Cyan	Ajenjari
+	Dark	Ubrik
+	Dark Gray	Aɣiɣdan ubrik
+	Dark gray	Aɣiɣdan ubrik
+	Dark Strokes	Ijerriḍen ibrikanen
+	Dark Theme	Asentel ubrik
+	Darken	Ssebrik
+	Darkness	Tabrikt
+	Dashed	S yijerriden
+	Data	Isefka
+	Data Sets	Tigrummawin n yisefka
+	Date	Azemz
+	Date and Time	Azemz d wakud
+	Date Created	Azemz n tmerna
+	Date format	Amasal n uzemz
+	Dates	Izemzen
+	De-Interlace	Tukksa n umyekcam
+	Decrease Font Size	Ssenɣes tiddi n tsefsit
+	Default	Amezwer
+	Delete	Kkes
+	Delete Brush	Kkes abunṣu
+	Delete Group	Kkes agraw
+	Delete Layer	Kkes tissi
+	Delete Mask	Kkes tagelmust
+	Delete Style	Kkes aɣanib
+	Delete Workspace	Kkes tallunt n umahil
+	Deleted	Yettwakkes
+	Delete…	Kkes…
+	Depth	Talqayt
+	Desaturate	Kkes tarwant
+	Descending	Yettsubbun
+	Description	Aglam
+	Description:	Aglam:
+	Deselect	Kkes afran
+	Deselect All	Kkes afran n wakken ma llan
+	Destination	Taɣerwaṭ
+	Destination:	Taɣerwaṭ:
+	Details	Talqayt
+	Diagonal	Abdis
+	Diameter	Akdu
+	Diameter:	Akdu:
+	Diamond	Ameɣrud
+	Difference	Amgired
+	Diffuse Glow	Tafat yefsan
+	Diffusion	Azuzer
+	Digits	Izwilen
+	Dimensions	Tisekta
+	Direct Selection Tool	Afecku n ufran usrid
+	Direction	Tanila
+	Direction Balance	Amnekni n tnila
+	Direction:	Tanila:
+	Discard	Zgel
+	Discord	Discord
+	Discretionary Ligatures	Tisdaḍin n ufran
+	Dismiss	Mdel
+	Display	Askan
+	Display name	Isem n uskan
+	Distance	Ameccaq
+	Distort	Ssefsex talɣa
+	Distortion	Assefsex n talɣa
+	Distribute	Fṛeq
+	Divide	Bḍu
+	Dock Panel	Senteḍ agalis
+	Document	Isemli
+	Document Title	Azwel n yisemli
+	Documents	Isemliyen
+	Don't Save	Ur sekles ara
+	Done	Yemmed
+	Dot	Taneqqiṭ
+	Dots	Tineqqiḍin
+	Dotted	S tneqqiḍin
+	Double-click	Asiti uslig
+	Down	Ɣer wadda
+	Download	Sider
+	Download canceled.	Asider yettwasefsex.
+	Draft	Arewway
+	Draw	Suneɣ
+	Drop Shadow	Tili yeɣlin
+	Drop Shadow…	Tili yeɣlin…
+	Duplicate	Sleg
+	Duplicate Layer	Sleg tissi
+	Duplicate…	Sleg…
+	Duplication	Asleg
+	Duration	Tanzagt
+	Dutch	Tahulandit
+	Dynamic	Ismussuyen
+	Dynamics	Asmussu
+	Edge	Iri
+	Edge Brightness	Tafat n yiri
+	Edge Intensity	Taneẓẓi n yiran
+	Edge Only	Iran kan
+	Edge Simplicity	Tafessast n yiran
+	Edge Thickness	Tuzert n yiran
+	Edge Width	Tehri n yiri
+	Edit	Ẓreg
+	Edit Contents	Ẓreg agbur
+	Edit Original	Ẓreg aneṣli
+	Edit Toolbar	Ẓreg afeggag n yifecka
+	Editing	Taẓrigt
+	Edit…	Ẓreg…
+	Effect	Asemdu
+	Effects	Isemduyen
+	Elevation	Tattayt
+	Eliminate	Kkes
+	Ellipse	Taglayt
+	Ellipse Tool	Afecku n teglayt
+	Ellipsis	Tineqqiḍin n usiggel
+	Em Dash	Ajerrid aɣezfan
+	Em Space	Tallunt taɣezfant
+	Embed	Sseddu
+	Emboss	Abanen
+	En Dash	Ajerrid alemmas
+	En Space	Tallunt talemmast
+	Enable	Rmed
+	Endpoint	Tagara
+	Enlarged	Yettusemɣer
+	Enter	Kcem
+	Entire Font	Tasefsit tummidt
+	Envelope DL	Taẓerfaṭ DL
+	Erase	Sfeḍ
+	Eraser	Tamsefḍet
+	Eraser Tool	Afecku n temsefḍet
+	Error	Tuccḍa
+	Even Fields	Iḥricen iyugan
+	Even pages only	Isebtaren iyugan kan
+	Exact	Amseddi
+	Example: {sample}	Amedya: {sample}
+	Exclusion	Tuffɣa
+	Exit	Ffeɣ
+	Expand	Snefli
+	Export	Sifeḍ
+	Export As	Sifeḍ s yisem
+	Export As…	Sifeḍ s yisem…
+	Export Options	Tixtiṛiyin n usifeḍ
+	Export PDF	Sifeḍ PDF
+	Export to	Sifeḍ ɣer
+	Exported to {path}	Yettusifeḍ ɣer {path}
+	Exported {path}	{path} yettusifeḍ
+	Export…	Sifeḍ…
+	Exposure	Aseknu
+	Expression	Tanfalit
+	Extract	Sufeɣ
+	Eyedropper	Tamṣeṣṣaṭ
+	Eyedropper Tool	Afecku n temṣeṣṣaṭ
+	Faded Film	Asaru yeččan
+	Fast	Arurad
+	Favorites	Ismenyifen
+	Feather	Aluggen n yiran
+	Field	Urti
+	Field properties	Iraten n wurti
+	Fields	Urtan
+	Fields:	Iḥricen:
+	File	Afaylu
+	File Format	Amasal n ufaylu
+	File Handling	Asefrek n yifuyal
+	File Info…	Tilɣa n ufaylu…
+	File Name	Isem n ufaylu
+	File Size	Tiddi n ufaylu
+@id	file.close	Mdel
+	Files	Ifuyal
+	Fill	Taččart
+	Fill:	Taččart:
+	Filter	Amsizdeg
+	Filters are narrowing the list. Clear them to search every font.	Imsizdigen sseḥrasen tabdart. Sfeḍ-iten akken ad tnadiḍ deg tsefsa akk.
+@plural	Filters: {n} on|Filters: {n} on	Imsizdigen: {n} yermed|Imsizdigen: {n} remden
+	Find	Nadi
+	Find and Replace	Nadi u semselsi
+	Find Next	Nadi uḍfir
+	Find:	Nadi:
+	Find…	Nadi…
+	Fine Dots	Tinqiḍin tiseddadin
+	Finish	Fak
+	First	Amezwaru
+	First commit	Aserked amezwaru
+	Fit	Sezg
+	Fit in View	Sezg ɣef tmuɣli
+	Fixed	Usbiḍ
+	Flash	Abriq
+	Flatten	Sseddes
+	Flip	Qleb
+	Flip Horizontal	Qleb s uglawan
+	Flip Vertical	Qleb s uratak
+	Focus	Aserkes
+	Folder	Akaram
+	Font	Tasefsit
+	Font list from {date}	Tabdart n tsefsa n {date}
+	Font Size	Tiddi n tsefsit
+	Font size	Tiddi n tsefsit
+	Font Size:	Tiddi n tsefsit:
+	Font:	Tasefsit:
+	Fonts	Tisefsa
+	Format	Amasal
+	Format:	Amasal:
+	Fractions	Tirẓayin
+	Frame	Akatir
+	Free	Ilelli
+	Free Transform	Aselket ilelli
+	French	Tafransist
+	Frequency	Asnagar
+	From	Seg
+	Frosted	Ugris
+	Full	Ummid
+	Full Screen	Agdil aččuran
+	Full Screen Mode	Askar n ugdil aččuran
+	Functions	Tiwuriwin
+	Gamma	Gamma
+	Gamma Correction	Aseɣti n gamma
+	Gamut Warning	Aɛeyyen n tegrumma n yiniten
+	Gaussian Blur	Asluɣ agussyan
+	Gaussian Blur…	Asluɣ agussyan…
+	General	Amatu
+	General…	Amatu…
+	Generate	Sirew
+	Geometry	Tanazagt
+	German	Talmanit
+	GitHub	GitHub
+	Glass	Ajaj
+	Global	Amata
+	Glow	Afeǧǧeǧ
+	Glow Brightness	Tafat n ufeǧǧeǧ
+	Glow Size	Tiddi n ufeǧǧeǧ
+	Glyphs	Iglifen
+	Good	Yelha
+	Gradient	Asedres
+	Gradient Tool	Afecku n usedres
+	Gradients	Isedras
+	Grain	Aɛeqqa
+	Grain Type	Anaw n uɛeqqa
+	Graininess	Taɛeqqayt
+	Grainy Dots	Tinqiḍin tiɛeqqayin
+	Graphic	Udlif
+	Graphics	Udlifen
+	Gray	Aɣiɣdan
+	Gray Gamma 2.2	Aɣiɣdan Gamma 2.2
+	Grayscale	Tafesna n uɣiɣdan
+	Green	Azegzaw
+	Grid	Tameẓḍayt
+	Grid Size:	Tiddi n tmeẓḍayt:
+	Grid view	Tamuɣli s tmeẓḍayt
+	Gridline every	Izirig n tmeẓḍayt yal
+	Group	Grew
+	Group with	Grew akked
+	Groups	Igrawen
+	Grout Width	Tehri n yizdayen
+	Guides	Imniren
+	Halftone Pattern	Taneɣruft n uzgen n yini
+	Hand	Afus
+	Hand Tool	Afecku n ufus
+	Hard	Aquran
+	Hard Light	Tafat taqurant
+	Hard Mix	Axlaḍ aquran
+	Headings	Izwal
+	Heart	Ul
+	Height	Teɣzi
+	Height:	Teɣzi:
+	Help	Tallalt
+	Hexagon	Asḍisdis
+	Hidden	Uffiren
+	Hidden text	Aḍris uffir
+	Hide	Ffer
+	Hide All	Ffer akk
+	Hide Grid	Ffer tameẓḍayt
+	Hide installed fonts	Ffer tisefsa yettwasbedden
+	Hide Others	Ffer wiyaḍ
+	High	Aɛlayan
+	High Pass	Asɛeddi aɛlayan
+	High Resolution	Tabadut taɛlayant
+	High resolution	Tabadut taɛlayant
+	Highlight Area	Tamnaḍt n yiniten ifawen
+	Highlights	Initen ifawen
+	Hindi	Tahindit
+	Histogram	Ahistugram
+	History	Amazray
+	Hollow	Aferɣan
+	Home	Agejdan
+	Horizontal	Aglawan
+	Horizontal scale	Tafesna taglawant
+	Horizontally	S uglawan
+	Hue	Tiɣmi
+	Hue Shift	Asmutti n teɣmi
+	Hue/Saturation…	Tiɣmi/Tawant…
+	Hyphenation	Tigzemt n wawalen
+	Icon	Tignit
+	Ignore	Zgel
+	Ignore All	Zgel akk
+	Image	Tugna
+	Image Size	Tiddi n tugna
+	Images	Tugniwin
+	Import	Kter
+	Import…	Kter…
+	Inches	Ipusen
+	Increase Font Size	Semɣer tiddi n tsefsit
+	Index	Amatar
+	Inflate	Asuffu
+	Info	Tilɣa
+	Inner Glow…	Afeǧǧeǧ agensan…
+	Input:	Anekcum:
+	Insert	Ger
+	Inside	Agensu
+	Inspect Document	Senqed isemli
+	Install All	Sebded akk
+	Install Plug-in	Sebded azegrir
+	Install Plug-in…	Sebded azegrir…
+	Intensity	Tadusi
+	Interface	Agrudem
+	Interface Language	Tutlayt n ugrudem
+	Interface language	Tutlayt n ugrudem
+	Interface Theme	Asentel n ugrudem
+	Interlaced	Yemcebbek
+	Interpolation	Agraɣed
+	Intersect	Anemgar
+	Intersection	Anemgar
+	Invert	Snetti
+	Invert Mask	Snetti tagelmust
+	Isolate	Ɛzel
+	Italian	Taṭelyanit
+	Italic	Uknan
+	Japanese	Tajapunit
+	Join	Zdi
+	Join our Discord	Ddu-d ɣer Discord-nneɣ
+	Join the ArtCraft Discord	Ddu-d ɣer Discord n ArtCraft
+	Join the ArtCraft Discord…	Ddu-d ɣer Discord n ArtCraft…
+	Join us on Discord	Ddu-d yid-neɣ ɣef Discord
+	just now	tura kan
+	Justification	Asemsawi n yiran
+	Justify	Semsawi iran
+	Keep:	Ḥrez:
+	Kerning	Tallunt gar yisekkilen
+	Keyboard Shortcuts	Inegzumen n unasiw
+	Keyboard Shortcuts…	Inegzumen n unasiw…
+	Keywords	Awalen yufraren
+	Kind	Anaw
+	Korean	Takurit
+	Lab	Lab
+	Label	Takerḍa
+	Labels	Tikarḍiwin
+	Landscape	Aglawan
+	Language	Tutlayt
+	Language Options	Iɣewwaṛen n tutlayt
+@id	language.name	Taqbaylit
+	Language:	Tutlayt:
+	Large	Ameqqran
+	Lasso	Lasu
+	Lasso Tool	Afecku n lasu
+	Last	Aneggaru
+	Last commit	Aserked aneggaru
+	Later	Ticki
+	Layer	Tissi
+	Layers	Tissiyin
+	Layout	Taneɣruft
+	Layout:	Taneɣruft:
+	Leading	Tallunt gar yizirigen
+	Left	Azelmaḍ
+	Left Diagonal	Abdis azelmaḍ
+	Left in your system's fonts folder because the copies changed: {files}	Qqimen deg ukaram n tsefsa n unagraw-ik acku inɣalen beddlen: {files}
+	Left to Right	Seg uzelmaḍ ɣer uyefus
+	Left:	Azelmaḍ:
+	Legal	Alugan US
+	Length	Teɣzi
+	Length:	Teɣzi:
+	Lens Flare	Afaw n teɛwint
+	Less	Drus
+	Letter	Tabratt US
+	Level	Aswir
+	Level 1	Aswir 1
+	Level 2	Aswir 2
+	Level 3	Aswir 3
+	Level 4	Aswir 4
+	Levels	Iswiren
+	Levels…	Iswiren…
+	Libraries	Timkarḍiyin
+	Library	Tamkarḍit
+	License text	Aḍris n turagt
+	Light	Afaw
+	Light Blue	Anili afaw
+	Light Direction	Tanila n tafat
+	Light Gray	Aɣiɣdan afaw
+	Light gray	Aɣiɣdan afaw
+	Light Intensity	Tadusi n tafat
+	Light Theme	Asentel afaw
+	Light Type	Anaw n tafat
+	Lighten	Sefwu
+	Lighter Color	Ini yefwan ugar
+	Lighting	Asfaw
+	Lighting Effects	Isemduyen n usfaw
+	Lightness	Tafat
+	Line	Izirig
+	Line delta	Amgired n yizirigen
+	Line spacing	Tallunt gar yizirigen
+	Linear	Imzireg
+	Linear Burn	Asberrek imzireg
+	Linear Gradient	Asedres imzireg
+	Linear Light	Tafat timziregt
+	Lines	Izirigen
+	Lines +/−	Izirigen +/−
+	Lines added	Izirigen yettwarnan
+	Lines deleted	Izirigen yettwakksen
+	Link	Aseɣwen
+	Links	Iseɣwan
+	List	Tabdart
+	List View	Tamuɣli s tebdart
+	List view	Tamuɣli s tebdart
+	Location	Adig
+	Location:	Adig:
+	Lock	Sekkeṛ
+	Lock Guides	Sekkeṛ imniren
+	Lock Slices	Sekkeṛ tigezmin
+	Locked	Ttwasekkṛen
+	Long Lines	Izirigen iɣezfanen
+	Long Strokes	Ijerriḍen iɣezfanen
+	Low	Addayan
+	lowercase	isekkilen imecṭaḥ
+	Luminance	Tafawat
+	Luminosity	Tafat
+	Magenta	Amajinta
+	Magic Wand Tool	Afecku n tgeṭṭumt tamseḥḥart
+	Magnification	Asemɣer
+	Margins	Timawin
+	Mask	Tagelmust
+	Masks	Tigelmusin
+	Matte	Aɣummu
+	Maximize	Semɣer
+	Maximum	Afellay
+	Measure	Kti
+	Median	Talemmast
+	Medium	Alemmas
+	Medium Dots	Tinqiḍin tilemmasin
+	Medium Gray	Aɣiɣdan alemmas
+	Medium Lines	Izirigen ilemmasen
+	Merge	Sdukkel
+	Merge Cells	Sdukkel tibniqin
+	Merge Layers	Sdukkel tissiyin
+	Merged PRs	PR yettwasddukklen
+	Mesh	Azeṭṭa
+	Message:	Izen:
+	Metadata	Iɣefisefka
+	Method	Tarrayt
+	Method:	Tarrayt:
+	Mezzotint	Mizu-tintu
+	Mezzotint…	Mizu-tintu…
+	Middle	Deg tlemmast
+	Midpoint	Tanqiḍt talemmast
+	Midtones	Initen ilemmasen
+	Millimeters	Imilimitren
+	Minimize	Simẓi
+	Minimum	Adday
+	Mirror	Tisit
+	Missing	Ixuṣṣ
+	Mobile	Aziraz
+	Mode	Askar
+	Mode:	Askar:
+	Model	Tamudemt
+	Models	Timudmin
+	Modern	Atrar
+	Modified	Yettwabeddel
+	Modify	Snifel
+	Monitor RGB	RGB n ugdil
+	Mono	Asuf
+	Monochrome	Asufini
+	More	Ugar
+	More Install All options	Ugar n yiɣewwaṛen i Sebded akk
+	More options for {family}	Ugar n yiɣewwaṛen i {family}
+	Mosaic	Amusayik
+	Mosaic Tiles	Asemdu n umusayik
+	Motion	Amussu
+	Move	Smutti
+	Move Down	Sider
+	Move Panel	Smutti agalis
+	Move Up	Sali
+	Multiply	Asefti
+	Name	Isem
+	Name (A–Z)	Isem (A–Z)
+	Name:	Isem:
+	Navigation	Tunigin
+	Navigator	Iminig
+	Neon Glow	Afeǧǧeǧ n niyun
+	Never	Werǧin
+	New	Amaynut
+	New Document	Isemli amaynut
+	New document	Isemli amaynut
+	New from Template	Amaynut seg tneɣruft
+	New Group	Agraw amaynut
+	New Guide	Amnir amaynut
+	New Layer	Tissi tamaynut
+	New Layer…	Tissi tamaynut…
+	New Style…	Aɣanib amaynut…
+	New Swatch…	Tazmilt n yini tamaynut…
+	New Window	Asfaylu amaynut
+	New Workspace	Tallunt n umahil tamaynut
+	New Workspace…	Tallunt n umahil tamaynut…
+	New…	Amaynut…
+	Next	Uḍfir
+	Next Appearance Mode	Askar n tmuɣli uḍfir
+	Next Change	Asnifel uḍfir
+	Next Page	Asebter uḍfir
+	Next page	Asebter uḍfir
+	No	Ala
+	No Color	Ulac ini
+	No Dither	War asleɣ
+	No Document	Ulac isemli
+	No document	Ulac isemli
+	No document open	Ulac isemli yeldin
+	No fonts match “{text}”	Ulac tasefsit yemṣadan akked « {text} »
+	No limit	Ulac talast
+	No matches.	Ulac agmuḍ.
+	No matching commands	Ulac taladna yemṣadan
+	No recent files	Ulac ifuyal n melmi kan
+	No results	Ulac igmuḍen
+	No Selection	Ulac afran
+	No selection	Ulac afran
+	Noise	Asṭuṭeɛ
+	Nonbreaking Space	Tallunt ur nbeṭṭu ara
+	None	Ula yiwen
+	Normal	Amagnu
+	Not available	Ur yewjid ara
+	NTSC Colors	Initen NTSC
+	Number	Amḍan
+	Object	Taɣawsa
+	Octagon	Aṭamdis
+	Odd Fields	Urtan iryugen
+	Odd pages only	Isebtaren iryugen kan
+	Off	Yensa
+	Offline	War tuqqna
+	Offset	Asekkus
+	Offset:	Asekkus:
+	OK	Ih
+	Omit	Eǧǧ
+	On	Yermed
+	Only Web Colors	Initen n Web kan
+	Only you can make this change, with your own click or key press. An automation client can't.	Ala kečč i izemren ad tgeḍ asnifel-a, s usiti-k neɣ s tussda ɣef tqeffalt. Amsaɣ n usiwrem ur yezmir ara ad t-yeg.
+	Opacity	Tadrest
+	Opacity:	Tadrest:
+	Open	Ldi
+	Open link	Ldi aseɣwen
+	Open Recent	Ldi afaylu n melmi kan
+	OpenType	OpenType
+	Open…	Ldi…
+	Optimized	Yettwasefli
+	Options	Iɣewwaṛen
+	Options…	Iɣewwaṛen…
+	Orange	Ačini
+	Ordinals	Imizwaren
+	Orientation	Taɣda
+	Orientation:	Taɣda:
+	Original	Anezwar
+	Other	Wayeḍ
+	Outer Glow…	Afeǧǧeǧ uffiɣ…
+	Outline	Ijerriḍen
+	Output	Tuffɣa
+	Output:	Tuffɣa:
+	Outside	Uffiɣ
+	Oval	Taglayt
+	Overlap:	Amseččay:
+	Overlay	Aselqem
+	Package…	Sdukkel…
+	Page	Asebter
+	Page {page} of {pages}	Asebter {page} seg {pages}
+	Pages	Isebtaren
+	Painting	Aklu
+	Panel	Agalis
+	Panel menu	Umuɣ n ugalis
+	Panel Options…	Iɣewwaṛen n ugalis…
+	Panels	Igalisen
+	Paper	Iferki
+	Paragraph	Taseddart
+	Paragraph Styles	Iɣaniben n tseddart
+	Password	Awal uffir
+	Paste	Senteḍ
+	Paste Special	Asenteḍ uslig
+	Patchwork	Amcebbek n tceqqufin
+	Path	Abrid
+	Path:	Abrid:
+	Paths	Iberdan
+	Pattern	Amud
+	Pattern Type	Anaw n umud
+	Pause	Seḥbes
+	Pen	Imru
+	Pen Tool	Afecku n yimru
+	Pencil	Akriyun
+	Pencil Tool	Afecku n ukriyun
+	Pentagon	Asemmusdis
+	Percent	Afmiḍi
+	Percentage	Afmiḍi
+	Performance	Tamellit
+	Perimeter	Tuzzya
+	Perspective	Tamazagt
+	Photo	Tawlaft
+	Photocopy	Tafutukubit
+	Picas	Ipikasen
+	Pin Light	Tafat tanqiḍant
+	Pink	Axuxi
+	Pixel	Apiksil
+	Pixelate	Asipiksel
+	Pixels	Ipiksilen
+	Play	Urar
+	Plug-ins	Izegrar
+	Point	Tanqiḍt
+	Pointillize	Asenqeḍ
+	Pointillize…	Asenqeḍ…
+	Points	Tinqiḍin
+	Polygon	Agetdis
+	Polygon Tool	Afecku n ugetdis
+	Polyline	Izirig yemseqqen
+	Portrait	Aratak
+	Portuguese	Tapurtugalit
+	Position	Ideg
+	Position:	Ideg:
+	Postcard	Takerḍa n lbuṣṭa
+	Poster	Tafelwit tameqqrant
+	Poster Edges	Iran n tfelwit tameqqrant
+	Posterization	Asfelwet
+	Posterize	Sfelwet
+	Preferences	Ismenyifen
+	Preferences…	Ismenyifen…
+	Prefix	Azwir
+	Preserve	Ḥrez
+	Preserve Luminosity	Ḥrez tafat
+	Preset	Aɣewwaṛ uzwir
+	Preset Manager	Amsefrak n yiɣewwaṛen izwiren
+	Preset:	Aɣewwaṛ uzwir:
+	Presets	Iɣewwaṛen izwiren
+	Presets:	Iɣewwaṛen izwiren:
+	Press keys…	Ssed ɣef tqeffalin…
+	Pressure	Tussda
+	Preview	Taskant
+	Preview of {family} unavailable	Taskant n {family} ur tewjid ara
+	Previous	Uzwir
+	Previous Change	Asnifel uzwir
+	Previous Page	Asebter uzwir
+	Previous page	Asebter uzwir
+	Print	Siggez
+	Printer	Tasaggazt
+	Printer:	Tasaggazt:
+	Printing	Asiggez
+	Print…	Siggez…
+	Profile	Amaɣnu
+	Progressive	Amhaz
+	Proof Setup	Tawila n taskant
+	Properties	Iraten
+	Protect	Mmesten
+	PRs	Isutren PR
+	Public Domain	Taɣult tazayazt
+	Punctuation	Tizmilin n usigez
+	Purple	Amidadi
+	Pyramid	Tazamugt
+	Quality	Taɣara
+	Quick Actions	Tigawin tiruradin
+	Radial	Azenzaran
+	Radial Blur	Aluɣ azenzaran
+	Radial Blur…	Aluɣ azenzaran…
+	Radial Gradient	Asellun azenzaran
+	Radius	Aqqar
+	Radius:	Aqqar:
+	Random	Agacuran
+	Range	Azilal
+	Range:	Azilal:
+	Rasterize	Err d tugna
+	Ratio	Assaɣ
+	Rays	Izenzaren
+	Ready	Yewjed
+	Real name	Isem ilaw
+	Recent	N melmi kan
+	Recent Colors	Initen n melmi kan
+	Recent Files	Ifuyal n melmi kan
+	Recover	Rar-d
+	Rectangle	Asrem
+	Rectangle Tool	Afecku n usrem
+	Rectangular	Asreman
+	Red	Azeggaɣ
+	Redo	Err-d
+	Reduce Noise	Senɣes asxerbub
+	Refine	Ssedqiq
+	Reflected	Aɛekkasan
+	Refresh	Smiren
+	Regular	Amagnu
+	Relative	Amassaɣ
+	Relative Colorimetric	Aktay n yiniten amassaɣ
+	Relaxed	Amersu
+	Relief	Tafayt
+	Reload	Ales asali
+	Remove	Kkes
+	Remove Background	Kkes agilal
+	Remove from favorites	Kkes seg yismenyafen
+	Remove {family}?	Kkes {family}?
+	Rename	Snifel isem
+	Rename Group…	Snifel isem n ugraw…
+	Rename Style	Snifel isem n uɣanib
+	Rename…	Snifel isem…
+	Repeat	Ales
+	Replace	Semselsi
+	Replace {family}?	Semselsi {family}?
+	Replace:	Semselsi:
+	Reply	Err
+	Report	Aneqqis
+	Report an Issue…	Mmel ugur…
+	Reselect	Ales afran
+	Reset	Ales awennez
+	Reset Preferences	Ales awennez n yismenyifen
+	Reset…	Ales awennez…
+	Resize panel window	Snifel tiddi n usfaylu n ugalis
+	Resize panels	Snifel tiddi n yigalisen
+	Resolution	Tabadut
+	Resolution:	Tabadut:
+	Restore	Rar-d
+	Result	Agmuḍ
+	Resume	Kemmel
+	Reveal in Finder	Sken deg Finder
+	Reverse	Tti
+	Reverse the order	Tti amizzwer
+	Revert	Uɣal ɣer lqem yettwaskelsen
+	Review	Acegger
+	RGB	RGB
+	RGB Color	Ini RGB
+	RGB:	RGB:
+	Right	Ayefus
+	Right Diagonal	Abadis ayefus
+	Right:	Ayefus:
+	Rotate	Zzi
+	Rotate:	Tuzzya:
+	Rotation	Tuzzya
+	Rotation:	Tuzzya:
+	Rounded Rectangle	Asrem imdewwer
+	Roundness	Tadewwert
+	Roundness:	Tadewwert:
+	Rows	Izirigen
+	Ruler	Amesdad
+	Rulers	Imesdaden
+	Rulers & Grids	Imesdaden d yiẓeḍwa
+	Russian	Tarusit
+	Same name installed	Yella yakan yisem-a yettwasebded
+	Sample Size	Tiddi n umedya
+	Samples load when you reconnect.	Imedyaten ad d-alin mi ara tuɣaleḍ ɣer tuqqna.
+	Sandstone	Aẓru n yijdi
+	Saturation	Taṣṣiwt
+	Save	Sekles
+	Save a Copy	Sekles anɣel
+	Save a Copy…	Sekles anɣel…
+	Save As	Sekles s yisem
+	Save as PDF	Sekles d PDF
+	Save as Template	Sekles d taneɣruft
+	Save as Template…	Sekles d taneɣruft…
+	Save As…	Sekles s yisem…
+	Save Preset…	Sekles aɣewwaṛ yewjeden…
+	Save Selection	Sekles afran
+	Save Selection…	Sekles afran…
+	Saved	Yettwasekles
+	Save…	Sekles…
+	Scale	Tafesna
+	Scale:	Tafesna:
+	Scaling	Aseggem n tfesna
+	Scratch Disks	Iḍebsiyen n umahil
+	Scratch Disks…	Iḍebsiyen n umahil…
+	Screen	Agdil
+	Screen Mode	Askar n ugdil
+	Scripts	Iskripten
+	Search	Nadi
+	Security	Taɣellist
+	Segments	Igzumen
+	Select	Fren
+	Select a font to see its styles.	Fren tasefsit akken ad twaliḍ iɣaniben-is.
+	Select All	Fren akk
+	Select Objects	Fren tiɣawsiwin
+	Select:	Fren:
+	Selected pages	Isebtaren yettwafernen
+	Selection	Afran
+	Selection Tool	Afecku n ufran
+	Selective	Amefran
+	Send Backward	Azen ɣer deffir
+	Send to Back	Azen ɣer ugilal
+	Sensitivity	Taḥessast
+	Sent to {printer}	Yettwazen ɣer {printer}
+	Services	Imeẓla
+	Set	Sbadu
+	Set as Default	Sbadu d amezwer
+	Set:	Tagrumma:
+	Settings	Iɣewwaṛen
+	Settings:	Iɣewwaṛen:
+	Settings…	Iɣewwaṛen…
+	Shadow	Tili
+	Shadows	Tiliyin
+	Shape	Talɣa
+	Shape Effects	Isemduyen n talɣa
+	Shape:	Talɣa:
+	Shapes	Tilɣiwin
+	Share	Bḍu
+	Sharpen	Ssefraw
+	Sharpness	Tafrawt
+	Shift	Shift
+	Short Lines	Izirigen iwezlanen
+	Short Strokes	Ijerriḍen iwezlanen
+	Shortcut	Anegzum
+	Shortcuts	Inegzumen
+	Show	Sken
+	Show All	Sken akk
+	Show Grid	Sken aẓeṭṭa
+	Show Guides	Sken imniren
+	Show in Folder	Sken deg ukaram
+	Show Installed	Sken tid yettwasebden
+	Show License Text	Sken aḍris n turagt
+	Show Mask	Sken tagelmust
+	Show Mesh	Sken taẓeṭṭaṭ
+	Show Notice	Sken alɣu
+	Show Rulers	Sken imesdaden
+	Show rulers	Sken imesdaden
+	Show Tool Tips	Sken tilɣa n yifecka
+	Show:	Sken:
+	Sides:	Idisan:
+	Simplify	Ssefses
+	Size	Tiddi
+	Size:	Tiddi:
+	Sketch	Asuneɣ amezwaru
+	Skew	Aknu
+	Slice	Tigezmit
+	Slice Options	Iɣewwaṛen n tgezmit
+	Slice Options…	Iɣewwaṛen n tgezmit…
+	Slice Tool	Afecku n tgezmit
+	Slices	Tigezmiyin
+	Small	Meẓẓiy
+	Small Caps	Isekkilen imeqqranen imeẓyanen
+	Smart Blur	Aluɣ amegzu
+	Smart Blur…	Aluɣ amegzu…
+	Smart Guides	Imniren imegza
+	Smart quotes	Tiskarin timegza
+	Smoothness	Taleggaɣt
+	Snap to Grid	Senteḍ ɣer uẓeṭṭa
+	Soft	Aleggaɣ
+	Soft Light	Tafat taleggaɣt
+	Soften	Sselgeɣ
+	Softness	Taleggaɣt
+	Solarize	Sseṭṭij
+	Some styles haven't been copied to your system's fonts folder yet	Kra n yiɣaniben ur ttwanɣilen ara yakan ɣer ukaram n tsefsa n unagraw-ik
+	Sort	Smizzwer
+	Sort by	Smizzwer s
+	Source	Aɣbalu
+	Source code on GitHub	Tangalt taɣbalut deg GitHub
+	Spaces	Tallunin
+	Spacing	Asemyeccaq
+	Spacing:	Asemyeccaq:
+	Spanish	Taspenyulit
+	Spatter	Afeṛṭeṭ
+	Special	Uzzig
+	Speckle	Imneqqeṭ
+	Speed	Azzal
+	Spelling	Taɣdira
+	Spherize	Err d takurt
+	Split	Bḍu
+	Spot Color	Ini usrid
+	Spray Radius	Aqqar n uruccu
+	Square	Amkuẓ
+	Square Size	Tiddi n yimkuẓen
+	sRGB IEC61966-2.1	sRGB IEC61966-2.1
+	Stacked	Yettwaṣeff
+	Stained Glass	Zzaj s yiniten
+	Stamp	Aṭabeɛ
+	Standard	Anaway
+	Standard Ligatures	Tizdayin tinawayin
+	Star	Itri
+	Start at:	Bdu seg:
+	Statistics	Taddadanin
+	Status	Addad
+	Status Bar	Afeggag n waddad
+	Stippled	S tneqqiḍin
+	Stop	Seḥbes
+	Strength	Tadusi
+	Stretch	Ajbad
+	Strikethrough	Ajerreḍ
+	Stroke	Ajerriḍ
+	Stroke Color	Ini n ujerriḍ
+	Stroke Length	Teɣzi n yijerriḍen
+	Stroke Options	Iɣewwaṛen n ujerriḍ
+	Stroke:	Ajerriḍ:
+	Studio	Astudyu
+	Style	Aɣanib
+	Style:	Aɣanib:
+	Styles	Iɣaniben
+	Stylize	Sseɣneb
+	Subdivisions	Tigezmiyin tinaddayin
+	Subject	Asentel
+	Subscript	Anadday
+	Subset	Aḥric
+	Subtitle	Adazwel
+	Subtract	Ssenɣes
+	Sumi-e	Sumi-e
+	Summary	Agzul
+	Superscript	Afellay
+	Swatches	Timedyatin n yiniten
+	Symbol	Azamul
+	Symbols	Izamulen
+	Sync with system	Mtawi akked unagraw
+	System	Anagraw
+	Tab	Aneggez
+	Table	Tafelwit
+	Table style	Aɣanib n tfelwit
+	Tables	Tifelwiyin
+	Tabloid	Tabluyid
+	Tabs	Inegzan
+	Taper	Asesfer
+	Target	Iswi
+	Target:	Iswi:
+	Temperature	Taẓɣelt
+	Templates	Tineɣrufin
+	Text	Aḍris
+	Text color	Ini n uḍris
+	Text:	Aḍris:
+	Texture	Tiẓeṭṭit
+	The font list offered is older than the one in use, so it wasn't used.	Tabdart n tsefsa yettwaqeddmen d taqburt ɣef tin yettwaseqdacen, daymi ur tettuseqdec ara.
+	The fonts for {families} couldn't be updated in your system's fonts folder. Open a family to see why.	Tisefsa n {families} ur zmirent ara ad ttwaleqqment deg ukaram n tsefsa n unagraw-ik. Ldi tawacult akken ad twaliḍ ayɣer.
+	The list on this computer is damaged. Your installed fonts still work.	Tabdart yellan deg uselkim-a texṣer. Tisefsa-ik yettwasebden mazal-itent teddunt.
+	The passwords don't match.	Awalen uffiren ur mṣadan ara.
+	The {source} family of this name is installed. Install offers to replace it.	Tawacult n {source} s yisem-a tettwasebded. Asebded ad ak-d-yessumer ad tt-tsemselsiḍ.
+	Theme	Asentel
+	There are no font files to remove.	Ulac ifuyal n tsefsit ara yettwakksen.
+	Thickness	Tuzert
+	This document has no bookmarks.	Isemli-a ur yesɛi ara ticraḍ n yisebtaren.
+	This family comes from a source you added ({url}). Craft doesn't review its fonts or their licenses.	Tawacult-a tekka-d seg uɣbalu i terniḍ ({url}). Craft ur yesenqad ara tisefsa-s neɣ turagin-nsent.
+	Threshold	Amnar
+	Thumbnails	Tugniwin timeẓyanin
+	Tile	Tazellijt
+	Tile Size	Tiddi n tzellijin
+	Tilt	Aknu
+	Time	Akud
+	Timecode	Tangalt n wakud
+	Timeline	Izirig n wakud
+	Tint	Tiɣmi
+	Tint Color	Ini n teɣmi
+	Title	Azwel
+	To	Ɣer
+	Tolerance	Asuref
+	Tolerance:	Asuref:
+	Tool	Afecku
+	Toolbars	Ifeggagen n yifecka
+	Tools	Ifecka
+	Top	Afella
+	Top Left	Afella azelmaḍ
+	Top Right	Afella ayefus
+	Top:	Afella:
+	Total	Asemday
+	Total:	Asemday:
+	Tracking	Asemyeccaq n yisekkilen
+	Transform	Aselket
+	Translate	Suqel
+	Transparency	Tiffrawent
+	Transparent	Afrawan
+	Trap…	Aɣummu…
+	Triangle	Akerdis
+	Try {family} again	Ɛreḍ tikkelt-nniḍen {family}
+	Turbulent	Amḥerrek
+	Twirl	Timeḍwert
+	Twist	Azleg
+	Type	Anaw
+	Type Tool	Afecku n uḍris
+	Type:	Anaw:
+	Typewriter	Tamacint n tira
+	Type…	Aḍris…
+	Typing	Tira
+	Underline	Aderrer
+	Undo	Sefsex
+	Undo {action}	Sefsex {action}
+	Ungroup	Kkes asegrew
+	Uniform	Amsemsawi
+	Union	Tiddukla
+	Units	Tiyunin
+	Unknown	Arussin
+	Unlock	Kkes asekkeṛ
+	Unsaved changes	Isnifal ur nettwaskles ara
+	Unsharp Mask	Tagelmust n usefraw
+	Untitled	War azwel
+	Up	Ali
+	Update	Leqqem
+	Updates	Ileqman
+	UPPERCASE	ISEKKILEN IMEQQRANEN
+	Use Default	Seqdec amezwer
+	User	Aseqdac
+	Username	Isem n useqdac
+	Value	Azal
+	Value:	Azal:
+	Variables	Imuttiyen
+	Version	Lqem
+	Version {version}	Lqem {version}
+	Vertical	Ubdid
+	Vertical Alignment	Asemsawi ubdid
+	Vertical Type Tool	Afecku n uḍris ubdid
+	Vertically	S wubdid
+	Very High	Aɛlayan aṭas
+	Vibrance	Tafriwt n yiniten
+	Video	Tavidyut
+	View	Sken
+	Violet	Amidadi
+	Visibility	Tawali
+	Vivid Light	Tafat ijehden
+	Voice	Taɣect
+	W:	T:
+	Warning	Aɛeyyen
+	Warnings	Iɛeyynen
+	Warp	Aɛewwej
+	Watermark	Tamatart n waman
+	Wave	Tamdeyt
+	Wave…	Tamdeyt…
+	Web	Web
+	Website	Asmel web
+	Weight	Tuzert
+	Wet	Yebzeg
+	White	Amellal
+	White Intensity	Tadusi n umellal
+	White Is High	Amellal d aɛlayan
+	Whites	Imellalen
+	Width	Tehri
+	Width and Height	Tehri d teɣzi
+	Width:	Tehri:
+	Window	Asfaylu
+	Windows	Windows
+	Words	Awalen
+	Working CMYK	CMYK n umahil
+	Workspace	Tallunt n umahil
+	Workspaces	Tallunin n umahil
+	X	X
+	Y	Y
+	Yellow	Awraɣ
+	Yes	Ih
+	yesterday	iḍelli
+	You're offline	Ur teqqineḍ ara
+	Your changes will be lost if you don't save them.	Isnifal-ik ad ruḥen ma ur ten-teskelseḍ ara.
+	Zoom	Asemɣer
+	Zoom In	Semɣer
+	Zoom in	Semɣer
+	Zoom Out	Simẓi
+	Zoom out	Simẓi
+	Zoom Tool	Afecku n usemɣer
+	{family} can't be installed	Ur yezmir ara ad yettwasebded {family}
+	{family} couldn't be removed: {error}	Ur yezmir ara ad yettwakkes {family}: {error}
+	{family} from {installed} is being installed. When that is done, you can replace it with the {source} version.	{family} seg {installed} la yettwasebdad. Mi ara yekfu waya, tzemreḍ ad t-tsemselsiḍ s lqem n {source}.
+	{family} is already installed from {installed}. Replace it with the {source} version?	{family} yettwasebded yakan seg {installed}. Semselsi-t s lqem n {source}?
+	{family} is installed.	{family} yettwasebded.
+	{family} is {size} from {host}, the server of {source}, a source you added. Your answer applies to every ArtCraft app.	{family} yesɛa {size} seg {host}, aqeddac n {source}, d aɣbalu i terniḍ. Tiririt-ik tettusnas i yal asnas n ArtCraft.
+	{family} is {size} from {source}. Your answer applies to every ArtCraft app.	{family} yesɛa {size} seg {source}. Tiririt-ik tettusnas i yal asnas n ArtCraft.
+unit	{n} B	{n} B
+@plural	{n} byte|{n} bytes	{n} aṭamḍan|{n} n yiṭamḍanen
+@plural	{n} commit|{n} commits	{n} amirew|{n} n yimirwen
+	{n} files	{n} n yifuyal
+unit	{n} GB	{n} GB
+unit	{n} GiB	{n} GiB
+	{n} h ago	{n} s aya
+@plural	{n} item|{n} items	{n} aferdis|{n} n yiferdisen
+unit	{n} KB	{n} KB
+unit	{n} KiB	{n} KiB
+@plural	{n} Layer|{n} Layers	{n} tissi|{n} n tissiyin
+unit	{n} MB	{n} MB
+unit	{n} MiB	{n} MiB
+	{n} min ago	{n} min aya
+@plural	{n} step|{n} steps	{n} asurif|{n} n yisurifen
+unit	{n} TB	{n} TB
+unit	{n} TiB	{n} TiB
+	{shown} of {total} families	{shown} seg {total} n twaculin
+	{styles}, {size}	{styles}, {size}
+	{what}, {percent}% of {size}	{what}, {percent}% seg {size}
+	{what}: {error}	{what}: {error}
+	−Bin	−Bin
+	● Recording	● Asekles

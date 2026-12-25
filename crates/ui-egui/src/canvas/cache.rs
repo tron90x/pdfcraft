@@ -279,3 +279,139 @@ pub(super) fn grayscale(mut img: egui::ColorImage) -> egui::ColorImage {
     }
     img
 }
+
+/// Converts normalized RGB components (`0.0..=1.0`) to HSL `(h, s, l)`, all in `0.0..=1.0`.
+fn rgb_to_hsl(r: f32, g: f32, b: f32) -> (f32, f32, f32) {
+    let max = r.max(g).max(b);
+    let min = r.min(g).min(b);
+    let l = 0.5 * (max + min);
+    let delta = max - min;
+    if delta <= 1e-6 {
+        return (0.0, 0.0, l);
+    }
+    let s = delta / (1.0 - (2.0 * l - 1.0).abs()).max(1e-6);
+    let h_raw = if (max - r).abs() <= 1e-6 {
+        ((g - b) / delta).rem_euclid(6.0)
+    } else if (max - g).abs() <= 1e-6 {
+        (b - r) / delta + 2.0
+    } else {
+        (r - g) / delta + 4.0
+    };
+    (h_raw / 6.0, s.clamp(0.0, 1.0), l.clamp(0.0, 1.0))
+}
+
+/// Converts HSL `(h, s, l)` in `0.0..=1.0` back to normalized RGB `(r, g, b)` in `0.0..=1.0`.
+fn hsl_to_rgb(h: f32, s: f32, l: f32) -> (f32, f32, f32) {
+    if s <= 1e-6 {
+        return (l, l, l);
+    }
+    let c = (1.0 - (2.0 * l - 1.0).abs()) * s;
+    let h6 = h.rem_euclid(1.0) * 6.0;
+    let x = c * (1.0 - (h6.rem_euclid(2.0) - 1.0).abs());
+    let (r1, g1, b1) = if h6 < 1.0 {
+        (c, x, 0.0)
+    } else if h6 < 2.0 {
+        (x, c, 0.0)
+    } else if h6 < 3.0 {
+        (0.0, c, x)
+    } else if h6 < 4.0 {
+        (0.0, x, c)
+    } else if h6 < 5.0 {
+        (x, 0.0, c)
+    } else {
+        (c, 0.0, x)
+    };
+    let m = l - 0.5 * c;
+    ((r1 + m).clamp(0.0, 1.0), (g1 + m).clamp(0.0, 1.0), (b1 + m).clamp(0.0, 1.0))
+}
+
+/// Hue-preserving luminance inversion for comfortable night reading.
+///
+/// Maps pure white paper to soft dark charcoal (`~#1C1E22`) and black text to crisp off-white
+/// (`~#EAECEF`) by inverting HSL lightness and remapping it into `0.11..=0.92`, while keeping
+/// chromatic hues intact for highlights, diagrams and photos.
+pub(crate) fn smart_dark_mode(mut img: egui::ColorImage) -> egui::ColorImage {
+    const PAPER_MIN_L: f32 = 0.11;
+    const TEXT_MAX_L: f32 = 0.92;
+    const SPAN: f32 = TEXT_MAX_L - PAPER_MIN_L;
+
+    for c in img.pixels.iter_mut() {
+        let a = c.a();
+        if a == 0 {
+            continue;
+        }
+        let af = f32::from(a) / 255.0;
+        let (r, g, b) = if a == 255 {
+            (f32::from(c.r()) / 255.0, f32::from(c.g()) / 255.0, f32::from(c.b()) / 255.0)
+        } else {
+            (
+                (f32::from(c.r()) / 255.0 / af).clamp(0.0, 1.0),
+                (f32::from(c.g()) / 255.0 / af).clamp(0.0, 1.0),
+                (f32::from(c.b()) / 255.0 / af).clamp(0.0, 1.0),
+            )
+        };
+        let (h, s, l) = rgb_to_hsl(r, g, b);
+        let l_out = PAPER_MIN_L + (1.0 - l) * SPAN;
+        let (nr, ng, nb) = if s <= 1e-6 {
+            // Subtle cool-charcoal paper tint (#1C1E22 -> #EAECEF) for neutral grays.
+            let t = 1.0 - l;
+            let r_ch = (28.0 + t * (234.0 - 28.0)) / 255.0;
+            let g_ch = (30.0 + t * (236.0 - 30.0)) / 255.0;
+            let b_ch = (34.0 + t * (239.0 - 34.0)) / 255.0;
+            (r_ch, g_ch, b_ch)
+        } else {
+            hsl_to_rgb(h, s, l_out)
+        };
+        let scale = if a == 255 { 255.0 } else { 255.0 * af };
+        *c = Color32::from_rgba_premultiplied(
+            (nr * scale).round().clamp(0.0, 255.0) as u8,
+            (ng * scale).round().clamp(0.0, 255.0) as u8,
+            (nb * scale).round().clamp(0.0, 255.0) as u8,
+            a,
+        );
+    }
+    img
+}
+
+#[cfg(test)]
+mod smart_dark_mode_tests {
+    use super::*;
+
+    #[test]
+    fn smart_dark_mode_inverts_paper_and_text_and_preserves_hue() {
+        let white = Color32::WHITE;
+        let black = Color32::BLACK;
+        // Saturated warm orange-red highlight: RGB(230, 90, 30)
+        let orange = Color32::from_rgb(230, 90, 30);
+        // Cool blue diagram stroke: RGB(40, 110, 220)
+        let blue = Color32::from_rgb(40, 110, 220);
+        let transparent = Color32::TRANSPARENT;
+
+        let img = egui::ColorImage::new([5, 1], vec![white, black, orange, blue, transparent]);
+        let out = smart_dark_mode(img);
+
+        // White paper -> dark charcoal (~#1C1E22)
+        let paper = out.pixels[0];
+        assert!(paper.r() < 45 && paper.g() < 45 && paper.b() < 45, "white paper should become dark charcoal: {paper:?}");
+        assert!(paper.r() > 15 && paper.g() > 15 && paper.b() > 15, "paper should stay soft charcoal, not pure black: {paper:?}");
+
+        // Black text -> crisp off-white (~#EAECEF)
+        let ink = out.pixels[1];
+        assert!(ink.r() > 215 && ink.g() > 215 && ink.b() > 215, "black text should become crisp light text: {ink:?}");
+        assert!(ink.r() < 250 && ink.g() < 250 && ink.b() < 250, "text should stay comfortable off-white: {ink:?}");
+
+        // Chromatic colors preserve their hue (within small rounding tolerance)
+        for (orig, transformed, name) in [(orange, out.pixels[2], "orange"), (blue, out.pixels[3], "blue")] {
+            let (h_before, s_before, _) = rgb_to_hsl(f32::from(orig.r()) / 255.0, f32::from(orig.g()) / 255.0, f32::from(orig.b()) / 255.0);
+            let (h_after, s_after, _) =
+                rgb_to_hsl(f32::from(transformed.r()) / 255.0, f32::from(transformed.g()) / 255.0, f32::from(transformed.b()) / 255.0);
+            let diff = (h_before - h_after).abs();
+            let hue_dist = diff.min(1.0 - diff);
+            assert!(hue_dist < 0.02, "{name} hue shifted too far: before={h_before:.3}, after={h_after:.3}");
+            assert!(s_before > 0.3 && s_after > 0.3, "{name} saturation should remain chromatic");
+        }
+
+        // Transparent pixels stay transparent
+        assert_eq!(out.pixels[4], Color32::TRANSPARENT);
+    }
+}

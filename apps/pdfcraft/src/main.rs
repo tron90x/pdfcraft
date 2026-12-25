@@ -806,7 +806,8 @@ fn app_creator<'a>(
             // winit's focus sends to the whole system (#10340).
             app.raise_window = window_raise::raiser(window);
         }
-        app.set_startup_update_check(!is_nightly());
+        // Disabled in this personal fork so upstream ArtCraft releases never prompt to overwrite it.
+        app.set_startup_update_check(false);
         app.printer_source = Some(pdfcraft_ui_egui::system_printers());
         app.two_sided_source = Some(pdfcraft_ui_egui::system_two_sided());
         app.os_key_store_ids = cfg!(any(target_os = "macos", target_os = "windows"));

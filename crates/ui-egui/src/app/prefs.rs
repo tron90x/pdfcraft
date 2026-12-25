@@ -129,6 +129,14 @@ impl PdfCraftApp {
         }
     }
 
+    /// Toggles the pixel-level Smart Dark Mode reading filter and re-renders every open view.
+    pub fn toggle_smart_dark_mode(&mut self) {
+        self.smart_dark_mode = !self.smart_dark_mode;
+        for view in &mut self.views {
+            view.invalidate_content();
+        }
+    }
+
     /// Today in `fmt` (or Preferences ▸ Date format), with month and weekday names in the date
     /// language, or the interface language when it follows that.
     pub fn date_text(&self, fmt: Option<&str>) -> Result<String, String> {

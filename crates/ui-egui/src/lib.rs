@@ -377,6 +377,10 @@ pub struct PdfCraftApp {
     /// The last custom reading colours (Preferences ▸ Reading colours ▸ Custom), kept while a
     /// preset or Off is chosen, so choosing Custom again brings them back.
     pub custom_reading_colors: Option<pdfcraft_render::ReadingParams>,
+    /// Pixel-level hue-preserving Smart Dark Mode reading filter (Personal Tools ▸ Smart Dark Mode).
+    pub(crate) smart_dark_mode: bool,
+    /// Open results window for Personal Tools ▸ Search PDF Folder.
+    pub(crate) folder_search_results: Option<crate::dialogs::personal_tools::FolderSearchWindow>,
     /// App-wide page decoration only; never part of a PDF edit or render request.
     pub show_page_edge_shadows: bool,
     /// View ▸ Show/Hide ▸ Rulers: horizontal and vertical rulers around the page area.

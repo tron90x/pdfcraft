@@ -39,12 +39,12 @@ fn main() {
 /// The catalog this app reads in each locale: `locales/<locale>/pdfcraft.tsv`.
 const APP_CATALOG: &str = "pdfcraft.tsv";
 
-/// `CRAFT_I18N` from `CRAFT_I18N_DIR`: the `Embedded` list the craft-i18n crate reads.
+/// `CRAFT_I18N` from `CRAFT_I18N_DIR` and local `locales/` in this fork: the `Embedded` list the craft-i18n crate reads.
 fn craft_i18n() -> String {
     println!("cargo::rerun-if-env-changed=CRAFT_I18N_DIR");
     println!("cargo::rerun-if-env-changed=CRAFT_I18N_REQUIRED");
     let required = std::env::var("CRAFT_I18N_REQUIRED").is_ok_and(|v| v.trim() == "1");
-    let entries = match std::env::var_os("CRAFT_I18N_DIR").filter(|d| !d.is_empty()) {
+    let mut entries = match std::env::var_os("CRAFT_I18N_DIR").filter(|d| !d.is_empty()) {
         // Not canonicalized: on Windows that gives `\\?\C:\…`, which `include_str!` can't read.
         Some(dir) => match locales(&std::path::PathBuf::from(dir).join("locales")) {
             Ok(entries) => entries,
@@ -61,6 +61,20 @@ fn craft_i18n() -> String {
             Vec::new()
         }
     };
+    // Also embed any fork-local catalogs under `<repo>/locales/<code>/pdfcraft.tsv` (e.g. `locales/kab/`).
+    let local_dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../locales");
+    if local_dir.is_dir()
+        && let Ok(local_entries) = locales(&local_dir)
+    {
+        for entry in local_entries {
+            if let Some(pos) = entries.iter().position(|(c, ..)| c.eq_ignore_ascii_case(&entry.0)) {
+                entries[pos] = entry;
+            } else {
+                entries.push(entry);
+            }
+        }
+        entries.sort();
+    }
     let mut o = String::from("/// (locale, shared catalog, PdfCraft's catalog), one entry per locale; `\"\"` for a missing file.\n");
     o.push_str("pub static CRAFT_I18N: &craft_i18n::Embedded = &[\n");
     for (code, shared, app) in entries {

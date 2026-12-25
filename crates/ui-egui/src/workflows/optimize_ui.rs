@@ -705,6 +705,32 @@ fn summary(r: &OptimizeReport) -> String {
     if parts.is_empty() { String::new() } else { format!("; {}", parts.join(", ")) }
 }
 
+/// Builds a progressive ladder of optimization profiles from high quality to aggressive compression,
+/// used by Compress to Target Size to find the highest quality that fits under the requested limit.
+fn target_size_tiers() -> Vec<(Settings, Vec<Hidden>)> {
+    let tier = |ppi: f64, above: f64, quality: u8, strip_extra: bool| {
+        let img = ImageSettings { downsample: true, target_ppi: ppi, above_ppi: above, compression: Compression::Jpeg(quality) };
+        let settings = Settings {
+            color: img.clone(),
+            gray: img,
+            discard_thumbnails: true,
+            discard_alternate_images: strip_extra,
+            discard_search_index: strip_extra,
+            discard_print_settings: strip_extra,
+            ..Settings::default()
+        };
+        let discard = if strip_extra { vec![Hidden::Metadata, Hidden::PrivateData] } else { Vec::new() };
+        (settings, discard)
+    };
+    vec![
+        tier(150.0, 225.0, 75, false),
+        tier(120.0, 180.0, 60, false),
+        tier(96.0, 144.0, 45, true),
+        tier(72.0, 108.0, 30, true),
+        tier(60.0, 90.0, 18, true),
+    ]
+}
+
 impl PdfCraftApp {
     /// What the audit rows show: whose rows are held and whether "Measuring…" is up. A change needs a repaint.
     pub(crate) fn space_audit_shown(&self) -> (Option<(DocId, u64)>, bool) {
@@ -805,6 +831,74 @@ impl PdfCraftApp {
             Ok((bytes, report))
         });
         self.optimize_run = Some(OptimizeRun { doc: id, kind, destination, progress, stage, source_len });
+        self.show_optimize_stage();
+    }
+
+    /// Runs tiered optimization in the background to fit the active document under `target_bytes`,
+    /// stopping at the highest quality tier that meets the target, then opens Save As.
+    pub(crate) fn run_optimize_to_target(&mut self, ctx: &egui::Context, target_bytes: usize) {
+        let Some((_, id)) = self.active_ids() else { return };
+        if !self.commit_typing_in(ctx, id) {
+            return;
+        }
+        if self.optimize_run.is_some() {
+            self.notify_tr("Optimization is already running");
+            return;
+        }
+        if self.scan_clean_run.is_some() {
+            self.notify_tr("Scanned pages are already being enhanced");
+            return;
+        }
+        let source_len = self.session.get(id).map_or(0, |d| d.bytes.len());
+        if source_len <= target_bytes {
+            let current = crate::panels::human_size(source_len);
+            let target = crate::panels::human_size(target_bytes);
+            self.notify_fmt("This file ({current}) is already under the {target} target.", &[("current", &current), ("target", &target)]);
+            return;
+        }
+        let tiers = target_size_tiers();
+        let mut jobs = Vec::with_capacity(tiers.len());
+        for (settings, discard) in &tiers {
+            match self.session.optimize_job(id, settings, discard) {
+                Ok(job) => jobs.push(job),
+                Err(e) => return self.save_optimized(id, OptimizeKind::Advanced, Err(e), None),
+            }
+        }
+        let Some(check) = jobs.first().map(pdfcraft_engine::optimizer::OptimizeJob::copy_check) else { return };
+        let progress = Arc::new(JobCount::default());
+        let stage = Arc::new(Mutex::new(OptimizeStage::default()));
+        let (count, shown) = (progress.clone(), stage.clone());
+        self.optimize_jobs.submit(id, Priority::BACKGROUND, move |cancel| {
+            #[cfg(not(target_arch = "wasm32"))]
+            pdfcraft_engine::optimize::give_way_to_other_programs();
+            let going = || !cancel.is_cancelled() && !count.cancelled();
+            let mut best: Option<Optimized> = None;
+            for job in jobs {
+                let (bytes, report) = job.run(|now| {
+                    *shown.lock().unwrap_or_else(PoisonError::into_inner) = now;
+                    let (done, total) = stage_counts(now);
+                    count.set(done, total);
+                    going()
+                })?;
+                let len = bytes.len();
+                let is_better = best.as_ref().is_none_or(|(b, _)| len < b.len());
+                if is_better {
+                    best = Some((bytes, report));
+                }
+                if len <= target_bytes {
+                    break;
+                }
+            }
+            let Some((bytes, report)) = best else {
+                return Err(EditError::Cancelled);
+            };
+            check.check(&bytes, CopyOf::Optimize)?;
+            if !going() {
+                return Err(EditError::Cancelled);
+            }
+            Ok((bytes, report))
+        });
+        self.optimize_run = Some(OptimizeRun { doc: id, kind: OptimizeKind::Advanced, destination: None, progress, stage, source_len });
         self.show_optimize_stage();
     }
 

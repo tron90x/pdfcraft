@@ -12,7 +12,7 @@ use pdfcraft_engine::{DocId, Session};
 use pdfcraft_render::DocInfo;
 use pdfcraft_render::{PRINT_TAG, PageRenderer, RenderConfig, RenderRequest, RenderWarning, RequestKind, Tile};
 
-use super::cache::{grayscale, texture_image};
+use super::cache::{grayscale, smart_dark_mode, texture_image};
 
 /// A print preview picture: the page, in colour or as the monochrome print will be.
 #[derive(Clone, Copy, Debug, Hash, PartialEq, Eq)]
@@ -131,6 +131,7 @@ pub struct DocPages<'a> {
     bytes: Arc<Vec<u8>>,
     config: RenderConfig,
     rotation: u16,
+    smart_dark_mode: bool,
     revisions: Option<&'a PageRevisions>,
     reports: Option<RenderReports>,
 }
@@ -146,6 +147,7 @@ impl<'a> DocPages<'a> {
             bytes: document.map(|d| d.display.clone()).unwrap_or_default(),
             config: session.render_config(doc).unwrap_or_default(),
             rotation: 0,
+            smart_dark_mode: false,
             revisions: None,
             reports: None,
         }
@@ -155,6 +157,13 @@ impl<'a> DocPages<'a> {
     #[must_use]
     pub fn rotated(mut self, degrees: u16) -> Self {
         self.rotation = degrees % 360;
+        self
+    }
+
+    /// Applies the pixel-level Smart Dark Mode reading filter to screen renders (skipped for print previews).
+    #[must_use]
+    pub fn smart_dark_mode(mut self, enabled: bool) -> Self {
+        self.smart_dark_mode = enabled;
         self
     }
 
@@ -175,7 +184,8 @@ impl<'a> DocPages<'a> {
     fn revision_of(&self, page: usize, request: &ThumbRequest, print: Option<bool>) -> Revision {
         let generation = self.revisions.map_or((self.generation, 0), |r| r.of(page));
         let region = request.region.map(|r| [r.min.x.to_bits(), r.min.y.to_bits(), r.max.x.to_bits(), r.max.y.to_bits()]);
-        Revision::of(&(self.id, generation, request.side, region, self.rotation, print))
+        let dark = self.smart_dark_mode && print.is_none();
+        Revision::of(&(self.id, generation, request.side, region, self.rotation, print, dark))
     }
 
     /// The job making `page` at `request`; `print` is `Some(grayscale)` for a print preview.
@@ -203,6 +213,7 @@ impl<'a> DocPages<'a> {
         let config = if print.is_some() { self.config.clone() } else { self.config.clone().on_screen() };
         let tag = if print.is_some() { PRINT_TAG } else { 0 };
         let whole_page = tile.is_none();
+        let dark = self.smart_dark_mode && print.is_none();
         ThumbRender::Later(Box::new(move |cancel| {
             if cancel.is_cancelled() {
                 return Err(LoadFailure::Missing);
@@ -237,7 +248,14 @@ impl<'a> DocPages<'a> {
                 return Err(LoadFailure::Unreadable);
             }
             let image = turned(texture_image(size, out.rgba), rotation);
-            Ok(LoadedPicture::Image(if print == Some(true) { grayscale(image) } else { image }))
+            let image = if print == Some(true) {
+                grayscale(image)
+            } else if dark {
+                smart_dark_mode(image)
+            } else {
+                image
+            };
+            Ok(LoadedPicture::Image(image))
         }))
     }
 }

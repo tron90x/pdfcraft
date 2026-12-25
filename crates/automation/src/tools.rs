@@ -1989,6 +1989,19 @@ pub fn tools() -> Vec<ToolDef> {
             .ro().with(schema(json!({"doc":doc()}), &[])),
         t("render_preview", "Render a preview", "Render a PNG bounded by max_side (default 1024), without changing or saving the document. Page defaults to 1; doc may be omitted when exactly one document is open. Render warnings follow the image as page_render gives them.")
             .ro().with(schema(json!({"doc":doc(),"page":{"type":"integer","minimum":1},"max_side":{"type":"integer","minimum":1,"maximum":4096}}), &[])),
+        t("personal_protect_id", "Protect identity document", "Stamp a dense 3x3 tiled diagonal watermark grid across every page (with today's date by default) so an identity document cannot be cropped to remove the watermark, optionally flattening annotations/fields and sanitizing hidden metadata.")
+            .destructive()
+            .with(schema(
+                json!({
+                    "doc": doc(),
+                    "reason": { "type": "string", "minLength": 1, "description": "Purpose or recipient text stamped across every page." },
+                    "include_date": { "type": "boolean", "description": "Append today's ISO date (YYYY-MM-DD) to the watermark text (default true)." },
+                    "opacity": { "type": "number", "minimum": 0, "maximum": 1, "description": "Watermark opacity from 0 to 1 (default 0.28)." },
+                    "strip_hidden": { "type": "boolean", "description": "Sanitize metadata and hidden information after watermarking (default true)." },
+                    "flatten": { "type": "boolean", "description": "Flatten comments and form fields into page content (default true)." }
+                }),
+                &["doc", "reason"],
+            )),
     ]
 }
 

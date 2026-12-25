@@ -47,6 +47,7 @@ pub(crate) fn open_over<D: StackDialog>(app: &mut PdfCraftApp, dialog: D) -> Dia
 fn windows(app: &mut PdfCraftApp, ui: &mut egui::Ui) {
     app.show_preferences(ui);
     app.show_shortcuts(ui);
+    app.show_folder_search_window(ui);
     app.password_pass(ui);
     crate::workflows::js_dialogs::show(app, ui);
     crate::redact_ui::dialogs::show_props(app, ui);
@@ -82,6 +83,7 @@ fn results(app: &mut PdfCraftApp, ctx: &egui::Context) {
     app.word_count_pass(ctx);
     app.prompts_pass(ctx);
     app.attachment_description_pass(ctx);
+    app.personal_tools_pass(ctx);
     // Comments.
     app.comment_props_pass(ctx);
     app.create_stamp_pass(ctx);

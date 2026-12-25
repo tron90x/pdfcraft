@@ -66,6 +66,7 @@ macro_rules! mcp_usage {
 mod check;
 mod commands;
 mod options;
+mod personal;
 mod run;
 mod ui;
 
@@ -95,6 +96,10 @@ pdfcraft-cli audit  <file.pdf> [--password PW]            find faux redactions (
 pdfcraft-cli batch <files or dirs...> --steps convert,ocr,optimize --out-dir DIR
                       [--recursive] [--root DIR] [--stop-on-error]
                       [--ppi 150] [--quality 60] [--dpi 300] [--language en] [--ocr-all-pages] [--log FILE] [--dry-run]
+pdfcraft-cli personal protect-id <in.pdf> --reason TEXT [--out out.pdf] [--max-mb N] [--no-date] [--keep-metadata]
+pdfcraft-cli personal compress   <in.pdf> --max-mb N [--out out.pdf]
+pdfcraft-cli personal watch      <inbox_dir> --out-dir DIR [--recipe clean|compress|protect-id]
+                      [--reason TEXT] [--max-mb N] [--interval-secs N] [--once]
 pdfcraft-cli tools                                       automation tools and their JSON Schemas
 pdfcraft-cli run    <tool> [key=value …] [--root DIR] [--out image.png]
 pdfcraft-cli run    --script steps.json [--root DIR] [--report]
@@ -154,6 +159,7 @@ fn main() -> ExitCode {
         Some("tools") => tools(),
         Some("run") => run(&args[1..]),
         Some("batch") => batch::run(&args[1..]),
+        Some("personal") => personal::run(&args[1..]),
         Some("ui") => ui(&args[1..]),
         #[cfg(feature = "mcp")]
         Some("mcp") => mcp(&args[1..]),
